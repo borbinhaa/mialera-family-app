@@ -1,0 +1,200 @@
+{
+  "common": {
+    "continuar": "Continuar",
+    "salvar": "Salvar",
+    "voltar": "Voltar",
+    "exemplo": "Exemplo",
+    "as": "às",
+    "porDia": "{{tempo}} por dia",
+    "segSex": "seg a sex",
+    "idades": {
+      "ate9": "até 9",
+      "10a12": "10 a 12",
+      "13a15": "13 a 15",
+      "16mais": "16+"
+    },
+    "idadesLonga": {
+      "ate9": "até 9 anos",
+      "10a12": "10 a 12 anos",
+      "13a15": "13 a 15 anos",
+      "16mais": "16 anos ou mais"
+    },
+    "plataformas": {
+      "ios": "iPhone",
+      "android": "Android"
+    },
+    "porDiaLb": "Por dia"
+  },
+  "combinados": {
+    "videosJogos": "Jogos e vídeos",
+    "porDia": "Celular por dia",
+    "dormir": "Hora de dormir",
+    "escola": "Escola",
+    "comPausa": "Com Pausa consciente antes de abrir",
+    "podePedir": "Pode pedir mais tempo"
+  },
+  "focos": {
+    "videosJogos": "Vídeos e jogos demais",
+    "dormir": "Celular na hora de dormir",
+    "brigas": "Briga por causa do celular",
+    "escola": "Celular na hora da escola"
+  },
+  "onboarding": {
+    "boasVindas": {
+      "titulo": "Combinados de celular que seu filho cumpre",
+      "corpo": "Em 2 minutos você monta o plano. O {{petName}} cuida do resto no celular dele.",
+      "cta": "Montar o plano do meu filho",
+      "jaTenho": "Já tenho conta"
+    },
+    "filho": {
+      "titulo": "Quem é seu filho?",
+      "nome": "Nome",
+      "nomePlaceholder": "Nome do seu filho",
+      "nomeErro": "Escreva o nome do seu filho para continuar.",
+      "idade": "Idade",
+      "celular": "Celular dele",
+      "nota": "Só isso. O resto o app sugere pela idade."
+    },
+    "foco": {
+      "titulo": "O que você quer resolver primeiro?",
+      "corpo": "Isso decide o primeiro combinado do {{nome}}."
+    },
+    "combinados": {
+      "titulo": "Combinados do {{nome}}",
+      "sugestao": "Sugestão para {{faixa}}",
+      "primeiro": "Primeiro combinado",
+      "nota": "Tudo já ligado. Mude o que quiser, agora ou depois.",
+      "cta": "Ver meu painel"
+    },
+    "painel": {
+      "titulo": "Seu painel",
+      "corpo": "Assim fica quando o {{nome}} entrar",
+      "cta": "Ver o celular do {{nome}}"
+    },
+    "previa": {
+      "titulo": "E é isso que o {{nome}} vê ao abrir o YouTube",
+      "escudoTitulo": "Vale abrir agora?",
+      "escudoCorpo": "Combinado: {{tempo}} de jogos e vídeos por dia.",
+      "escudoAbrir": "Abrir por 15 min",
+      "escudoDeixa": "Deixa pra lá",
+      "corpo": "O {{petName}} pergunta. Ele aprende a decidir, e você não precisa brigar."
+    },
+    "paywall": {
+      "planoDo": "Plano do {{nome}}",
+      "prontos_one": "{{count}} combinado pronto",
+      "prontos_other": "{{count}} combinados prontos",
+      "titulo": "Falta só levar o plano para o celular do {{nome}}",
+      "b1": "Os combinados valendo no celular dele",
+      "b2": "Pedidos de tempo e resumo da semana",
+      "b3": "O {{petName}} educando antes de bloquear",
+      "anual": "Anual",
+      "anualPreco": "{{preco}} por ano",
+      "anualMes": "{{preco}} por mês · menor preço",
+      "teste": "{{dias}} dias grátis",
+      "mensal": "Mensal",
+      "mensalPreco": "{{preco}} por mês, sem teste grátis",
+      "cta": "Ligar o plano do {{nome}}",
+      "termosAnual": "Grátis por {{dias}} dias, depois {{preco}} por ano. Cancele quando quiser.",
+      "termosMensal": "{{preco}} por mês. Cancele quando quiser.",
+      "links": "Restaurar · Termos · Privacidade"
+    },
+    "conta": {
+      "ativo": "Plano do {{nome}} ativo",
+      "titulo": "Boa escolha. Agora o {{nome}} tem o {{petName}} do lado dele.",
+      "corpo": "Sua conta liga os dois celulares e guarda o plano.",
+      "apple": "Continuar com a Apple",
+      "google": "Continuar com o Google",
+      "email": "Usar e-mail"
+    },
+    "passos": {
+      "titulo": "Primeiros passos",
+      "feitos": "{{feitos}} de {{total}} feitos",
+      "familia": "Família criada",
+      "plano": "Plano do {{nome}}",
+      "assinatura": "Assinatura ativa",
+      "parear": "Ligar o celular do {{nome}}",
+      "avisos": "Ativar avisos de pedidos",
+      "cardTitulo": "Ligar o celular do {{nome}}",
+      "cardCorpo": "Leva 1 minuto, com o celular dele na mão.",
+      "cardCta": "Ligar agora",
+      "depois": "Fazer depois"
+    },
+    "parear": {
+      "titulo": "Agora no celular do {{nome}}",
+      "p1": "Instale o Mialera",
+      "p2": "Toque em “Tenho um código da família”",
+      "p3": "Digite este código",
+      "validade": "Vale por {{min}} minutos",
+      "esperando": "Esperando o {{nome}}…",
+      "avisoIos": "No iPhone, você confirma com a senha do seu Apple ID no celular dele. O {{nome}} precisa estar no seu Compartilhamento Familiar.",
+      "simular": "Simular o celular do filho (teste)"
+    },
+    "entrou": {
+      "titulo": "O {{nome}} entrou na família!",
+      "corpo_one": "O combinado já vale no celular dele.",
+      "corpo_other": "Os {{count}} combinados já valem no celular dele.",
+      "hoje": "{{usado}} de {{total}} hoje",
+      "ligado": "Ligado às {{hora}}",
+      "cta": "Ver meu painel"
+    }
+  },
+  "painel": {
+    "saudacao": "Sua família",
+    "hoje": "Hoje",
+    "faltaLigar": "Falta ligar",
+    "noCombinado": "No combinado",
+    "dormirAs": "Dormir às {{hora}}",
+    "ligarCta": "Ligar o celular",
+    "pedidoNovo": "Pedido novo",
+    "pedidoTexto": "{{nome}} pediu +{{tempo}} no {{app}}",
+    "agoraNao": "Agora não",
+    "dar": "Dar {{tempo}}",
+    "anos": "{{faixa}} · {{plataforma}}",
+    "passosCta": "Primeiros passos: {{feitos}} de {{total}}"
+  },
+  "filho": {
+    "combinados": "Combinados",
+    "ligado": "Ligado",
+    "desligado": "Desligado",
+    "pausa": "Pausa consciente",
+    "dadosDepois": "O uso aparece aqui quando o celular do {{nome}} estiver ligado."
+  },
+  "pedidos": {
+    "titulo": "Pedidos",
+    "corpo": "Responda daqui ou pela notificação.",
+    "vazio": "Nenhum pedido ainda. Quando o {{nome}} pedir mais tempo, aparece aqui.",
+    "vazioSemNome": "Nenhum pedido ainda.",
+    "maisCedo": "Mais cedo",
+    "dado": "Dado",
+    "negado": "Agora não"
+  },
+  "semana": {
+    "titulo": "Semana",
+    "vazio": "O resumo da semana do {{nome}} aparece depois dos primeiros dias com o celular ligado.",
+    "naoLigado": "Ligue o celular do {{nome}} para ver a semana."
+  },
+  "conta": {
+    "titulo": "Conta",
+    "plano": "Plano",
+    "familia": "Mialera Família · anual",
+    "familiaMensal": "Mialera Família · mensal",
+    "semPlano": "Sem assinatura",
+    "contaLb": "Conta",
+    "provedor": {
+      "apple": "Apple",
+      "google": "Google",
+      "email": "E-mail"
+    },
+    "semConta": "Sem conta",
+    "teste": "Modo de teste",
+    "testeCorpo": "Simula o celular do filho enquanto a API da família não existe.",
+    "simPedido": "Simular pedido de +15 min",
+    "resetar": "Recomeçar do zero"
+  },
+  "tabs": {
+    "familia": "Família",
+    "pedidos": "Pedidos",
+    "semana": "Semana",
+    "conta": "Conta"
+  }
+}
