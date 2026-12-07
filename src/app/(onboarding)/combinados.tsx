@@ -48,7 +48,6 @@ export default function Combinados() {
             <H2 style={{ color: colors.greenInk }}>{valorCombinado(principal, t)}</H2>
           )}
         </View>
-        {principal.pausa && <Muted style={{ color: colors.greenInk }}>{t('combinados.comPausa')}</Muted>}
       </Card>
       <Card style={styles.list}>
         {resto.map((c, i) => (

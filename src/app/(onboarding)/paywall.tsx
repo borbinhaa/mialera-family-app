@@ -12,7 +12,7 @@ import { Screen } from '@/components/Screen';
 import { H1, H2, Muted } from '@/components/Text';
 import { DIAS_TESTE, PRECO_ANUAL, PRECO_ANUAL_MES, PRECO_MENSAL } from '@/lib/config';
 import { PET_NAME } from '@/lib/constants';
-import { combinadosLigados } from '@/lib/plano';
+import { regrasAtivas } from '@/lib/plano';
 import { useFilho } from '@/hooks/useFilho';
 import { useFamilyStore } from '@/store/useFamilyStore';
 import { colors, fonts } from '@/theme/tokens';
@@ -32,7 +32,7 @@ export default function Paywall() {
   const escolher = useFamilyStore((s) => s.escolherPlano);
   const assinar = useFamilyStore((s) => s.assinar);
   if (!filho) return null;
-  const n = combinadosLigados(filho.combinados);
+  const n = regrasAtivas(filho.combinados, filho.grupos);
 
   const comprar = () => {
     assinar();

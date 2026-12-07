@@ -9,6 +9,7 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { H2, Muted } from '@/components/Text';
 import { rotuloCombinado, valorCombinado } from '@/features/combinados';
 import type { Filho } from '@/lib/types';
+import { textoIdade } from '@/features/filho';
 
 /**
  * O cartão de um filho no painel. Sem dado de uso inventado: enquanto a API da
@@ -27,7 +28,7 @@ export function FilhoCard({ filho, onLigar }: { filho: Filho; onLigar?: () => vo
           <View>
             <H2>{filho.nome}</H2>
             <Muted style={styles.small}>
-              {t('painel.anos', { faixa: t(`common.idadesLonga.${filho.faixa}`), plataforma: t(`common.plataformas.${filho.plataforma}`) })}
+              {t('painel.anos', { faixa: textoIdade(filho, t), plataforma: t(`common.plataformas.${filho.plataforma}`) })}
             </Muted>
           </View>
         </View>

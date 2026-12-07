@@ -10,7 +10,7 @@ import { Pill } from '@/components/Pill';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { H1, H2, Muted } from '@/components/Text';
-import { combinadosLigados } from '@/lib/plano';
+import { regrasAtivas } from '@/lib/plano';
 import { useFilho } from '@/hooks/useFilho';
 import { useFamilyStore } from '@/store/useFamilyStore';
 
@@ -33,7 +33,7 @@ export default function Entrou() {
     <Screen center footer={<PrimaryButton testID="entrou-painel" label={t('onboarding.entrou.cta')} onPress={seguir} />}>
       <Bento pose="happy" size={150} />
       <H1 style={styles.center}>{t('onboarding.entrou.titulo', { nome: filho.nome })}</H1>
-      <Muted style={styles.center}>{t('onboarding.entrou.corpo', { count: combinadosLigados(filho.combinados) })}</Muted>
+      <Muted style={styles.center}>{t('onboarding.entrou.corpo', { count: regrasAtivas(filho.combinados, filho.grupos) })}</Muted>
       <Card style={styles.card}>
         <View style={styles.between}>
           <View style={styles.row}>

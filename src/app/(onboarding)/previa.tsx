@@ -16,14 +16,18 @@ export default function Previa() {
   const { t } = useTranslation();
   const filho = useFilho();
   if (!filho) return null;
-  const vj = filho.combinados.find((c) => c.id === 'videosJogos');
+  // O escudo mostra a regra de vídeos quando ela existe; se não, o limite do dia.
+  const videos = filho.grupos.videos.estado === 'limite' ? filho.grupos.videos : null;
+  const porDia = filho.combinados.find((c) => c.id === 'porDia');
   return (
     <Screen header={<ObHeader progress={0.75} />} footer={<PrimaryButton testID="ob-previa-continuar" label={t('common.continuar')} onPress={() => router.push('/paywall')} />}>
       <H1 style={styles.center}>{t('onboarding.previa.titulo', { nome: filho.nome })}</H1>
       <View style={styles.phone} accessible accessibilityLabel={t('onboarding.previa.escudoTitulo')}>
         <Bento pose="content" size={80} />
         <Text style={styles.shTitle}>{t('onboarding.previa.escudoTitulo')}</Text>
-        <Text style={styles.shBody}>{t('onboarding.previa.escudoCorpo', { tempo: h(vj?.minutos ?? 60) })}</Text>
+        <Text style={styles.shBody}>{videos
+            ? t('onboarding.previa.escudoCorpo', { tempo: h(videos.minutos) })
+            : t('onboarding.previa.escudoCorpoDia', { tempo: h(porDia?.minutos ?? 60) })}</Text>
         <View style={styles.shActions}>
           <View style={styles.shBtn}>
             <Text style={styles.shBtnTxt}>{t('onboarding.previa.escudoAbrir')}</Text>

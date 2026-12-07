@@ -11,6 +11,8 @@ import { Stepper } from '@/components/Stepper';
 import { H2, Label, Muted } from '@/components/Text';
 import { Toggle } from '@/components/Toggle';
 import { ajustarMinutos, rotuloCombinado, valorCombinado } from '@/features/combinados';
+import { textoIdade } from '@/features/filho';
+import { ListaGrupos } from '@/features/ListaGrupos';
 import { useFilho } from '@/hooks/useFilho';
 import { useFamilyStore } from '@/store/useFamilyStore';
 import { colors } from '@/theme/tokens';
@@ -21,6 +23,7 @@ export default function FilhoDetalhe() {
   const filho = useFilho(id);
   const atualizar = useFamilyStore((s) => s.atualizarCombinado);
   const setPode = useFamilyStore((s) => s.setPodePedirTempo);
+  const atualizarGrupo = useFamilyStore((s) => s.atualizarGrupo);
   if (!filho) return null;
 
   return (
@@ -32,7 +35,7 @@ export default function FilhoDetalhe() {
         <Avatar nome={filho.nome} />
         <View style={{ flex: 1 }}>
           <H2>{filho.nome}</H2>
-          <Muted style={{ fontSize: 12.5 }}>{t(`common.idadesLonga.${filho.faixa}`)}</Muted>
+          <Muted style={{ fontSize: 12.5 }}>{textoIdade(filho, t)}</Muted>
         </View>
       </View>
       {!filho.pareadoEm && (
@@ -52,11 +55,15 @@ export default function FilhoDetalhe() {
             </View>
           )}
           {c.ligado && c.minutos == null && <Muted>{valorCombinado(c, t)}</Muted>}
-          {c.ligado && c.pausa != null && (
-            <Row label={t('filho.pausa')} right={<Toggle label={t('filho.pausa')} value={c.pausa} onChange={(v) => atualizar(filho.id, c.id, { pausa: v })} />} />
-          )}
         </Card>
       ))}
+      <Label>{t('filho.grupos')}</Label>
+      <ListaGrupos
+        grupos={filho.grupos}
+        idade={filho.idade}
+        dormirAs={filho.combinados.find((c) => c.id === 'dormir' && c.ligado)?.inicio}
+        onChange={(g, patch) => atualizarGrupo(filho.id, g, patch)}
+      />
       <Card style={{ paddingVertical: 4 }}>
         <Row first label={t('combinados.podePedir')} right={<Toggle label={t('combinados.podePedir')} value={filho.podePedirTempo} onChange={(v) => setPode(filho.id, v)} />} />
       </Card>

@@ -4,15 +4,17 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { PrimaryButton } from '@/components/Buttons';
+import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
 import { ObHeader } from '@/components/ObHeader';
+import { Stepper } from '@/components/Stepper';
 import { Screen } from '@/components/Screen';
 import { H1, Label, Muted } from '@/components/Text';
-import type { FaixaIdade, Plataforma } from '@/lib/types';
+import { ajustarIdade } from '@/lib/projecao';
+import type { Plataforma } from '@/lib/types';
 import { useFamilyStore } from '@/store/useFamilyStore';
 import { colors, fonts, radius } from '@/theme/tokens';
 
-const FAIXAS: FaixaIdade[] = ['ate9', '10a12', '13a15', '16mais'];
 const PLATAFORMAS: Plataforma[] = ['ios', 'android'];
 
 export default function Quem() {
@@ -24,11 +26,11 @@ export default function Quem() {
 
   const seguir = () => {
     setTentou(true);
-    if (nomeOk) router.push('/foco');
+    if (nomeOk) router.push('/uso');
   };
 
   return (
-    <Screen bg="flat" header={<ObHeader progress={0.25} />} footer={<PrimaryButton testID="ob-quem-continuar" label={t('common.continuar')} onPress={seguir} />}>
+    <Screen bg="flat" header={<ObHeader progress={0.12} />} footer={<PrimaryButton testID="ob-quem-continuar" label={t('common.continuar')} onPress={seguir} />}>
       <H1>{t('onboarding.filho.titulo')}</H1>
       <View style={styles.field}>
         <Label>{t('onboarding.filho.nome')}</Label>
@@ -49,11 +51,16 @@ export default function Quem() {
       </View>
       <View style={styles.field}>
         <Label>{t('onboarding.filho.idade')}</Label>
-        <View style={styles.chips}>
-          {FAIXAS.map((f) => (
-            <Chip key={f} label={t(`common.idades.${f}`)} selected={rascunho.faixa === f} onPress={() => setRascunho({ faixa: f })} />
-          ))}
-        </View>
+        <Card style={styles.idade}>
+          <Stepper
+            grande
+            passo={1}
+            texto={t('common.anos', { count: rascunho.idade })}
+            onChange={(d) => setRascunho({ idade: ajustarIdade(rascunho.idade, d) })}
+            labelMenos={t('onboarding.filho.idadeMenos')}
+            labelMais={t('onboarding.filho.idadeMais')}
+          />
+        </Card>
       </View>
       <View style={styles.field}>
         <Label>{t('onboarding.filho.celular')}</Label>
@@ -70,6 +77,7 @@ export default function Quem() {
 
 const styles = StyleSheet.create({
   field: { gap: 8 },
+  idade: { paddingVertical: 10, paddingHorizontal: 12 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   input: { height: 50, borderRadius: radius.cardInner, borderWidth: 1, borderColor: colors.ink12, backgroundColor: colors.bgCard, paddingHorizontal: 14, fontFamily: fonts.inter500, fontSize: 15, color: colors.ink },
   inputErr: { borderColor: colors.sandText },

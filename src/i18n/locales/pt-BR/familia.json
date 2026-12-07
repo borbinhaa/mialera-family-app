@@ -23,21 +23,29 @@
       "ios": "iPhone",
       "android": "Android"
     },
-    "porDiaLb": "Por dia"
+    "porDiaLb": "Por dia",
+    "anos_one": "{{count}} ano",
+    "anos_other": "{{count}} anos",
+    "meses_one": "{{count}} mês",
+    "meses_other": "{{count}} meses",
+    "anosEMeses": "{{anos}} e {{meses}}",
+    "menosDeUmMes": "menos de 1 mês"
   },
   "combinados": {
-    "videosJogos": "Jogos e vídeos",
     "porDia": "Celular por dia",
     "dormir": "Hora de dormir",
     "escola": "Escola",
-    "comPausa": "Com Pausa consciente antes de abrir",
-    "podePedir": "Pode pedir mais tempo"
+    "podePedir": "Pode pedir mais tempo",
+    "jantar": "Celular fora no jantar"
   },
   "focos": {
-    "videosJogos": "Vídeos e jogos demais",
-    "dormir": "Celular na hora de dormir",
-    "brigas": "Briga por causa do celular",
-    "escola": "Celular na hora da escola"
+    "tempo": "Menos tempo de tela",
+    "escola": "Foco nos estudos",
+    "dormir": "Dormir no horário",
+    "brigas": "Menos briga por causa do celular",
+    "jogos": "Menos tempo em jogos",
+    "videosRedes": "Menos vídeos e redes sociais",
+    "familia": "Mais tempo em família"
   },
   "onboarding": {
     "boasVindas": {
@@ -53,11 +61,63 @@
       "nomeErro": "Escreva o nome do seu filho para continuar.",
       "idade": "Idade",
       "celular": "Celular dele",
-      "nota": "Só isso. O resto o app sugere pela idade."
+      "nota": "Só isso. O resto o app sugere pela idade.",
+      "idadeMenos": "Um ano a menos",
+      "idadeMais": "Um ano a mais"
+    },
+    "uso": {
+      "titulo": "Quanto tempo o {{nome}} passa no celular por dia?",
+      "corpo": "Um palpite serve. Conte vídeos, jogos e redes, fora o que é da escola.",
+      "rotulo": "Por dia, hoje",
+      "menos": "Menos 30 minutos",
+      "mais": "Mais 30 minutos",
+      "nota": "Ninguém sabe o número exato, e tudo bem. Ele serve só para a conta da próxima tela.",
+      "cta": "Ver a conta"
+    },
+    "projecao": {
+      "titulo": "Nesse ritmo, até os 18 anos o {{nome}} passa",
+      "legenda": "no celular, contando dias inteiros de 24 horas",
+      "diasAno_one": "{{count}} dia inteiro",
+      "diasAno_other": "{{count}} dias inteiros",
+      "diasAnoLb": "por ano",
+      "horasSemana": "{{horas}}h",
+      "horasSemanaLb": "por semana",
+      "devolveTitulo": "Com o combinado de {{tempo}} por dia",
+      "devolveLb": "Ele ganha de volta",
+      "devolveFim": "até os 18 anos, para dormir, estudar e brincar.",
+      "jaPerto": "Seu palpite já está perto do sugerido para {{faixa}}. O combinado ajuda a manter assim.",
+      "fonte": "Conta feita com o seu palpite, não com dados do celular.",
+      "virada": "Dá para mudar isso sem virar briga.",
+      "cta": "Quero mudar isso"
+    },
+    "jeito": {
+      "titulo": "Combinado, não espionagem",
+      "corpo": "O {{petName}} ajuda o {{nome}} a cumprir o que vocês combinaram.",
+      "i1t": "Você combina, o celular cumpre",
+      "i1c": "Limites e horários valem sozinhos, sem você vigiar.",
+      "i2t": "As conversas continuam dele",
+      "i2c": "O Mialera não lê mensagens nem fotos.",
+      "i3t": "Ele pode pedir mais tempo",
+      "i3c": "Você responde de onde estiver, com um toque."
     },
     "foco": {
-      "titulo": "O que você quer resolver primeiro?",
-      "corpo": "Isso decide o primeiro combinado do {{nome}}."
+      "titulo": "O que você quer para o {{nome}}?",
+      "corpo": "Escolha tudo que importa.",
+      "minimo": "Escolha pelo menos um"
+    },
+    "montando": {
+      "titulo": "Montando o plano do {{nome}}",
+      "l1": "Limites para {{faixa}}",
+      "l2": "Hora de dormir e de escola",
+      "l3": "Lista do que vai ser bloqueado",
+      "l4": "Pausa antes de abrir os apps"
+    },
+    "apps": {
+      "titulo": "Pronto: o plano do {{nome}}",
+      "corpo": "Já deixamos tudo configurado. Mude o que quiser.",
+      "toque": "Toque num grupo para ajustar.",
+      "nota": "Os apps exatos você confirma no celular do {{nome}}.",
+      "cta": "Ver os combinados"
     },
     "combinados": {
       "titulo": "Combinados do {{nome}}",
@@ -74,10 +134,11 @@
     "previa": {
       "titulo": "E é isso que o {{nome}} vê ao abrir o YouTube",
       "escudoTitulo": "Vale abrir agora?",
-      "escudoCorpo": "Combinado: {{tempo}} de jogos e vídeos por dia.",
+      "escudoCorpo": "Combinado: {{tempo}} de vídeos por dia.",
       "escudoAbrir": "Abrir por 15 min",
       "escudoDeixa": "Deixa pra lá",
-      "corpo": "O {{petName}} pergunta. Ele aprende a decidir, e você não precisa brigar."
+      "corpo": "O {{petName}} pergunta. Ele aprende a decidir, e você não precisa brigar.",
+      "escudoCorpoDia": "Combinado: {{tempo}} de celular por dia."
     },
     "paywall": {
       "planoDo": "Plano do {{nome}}",
@@ -156,8 +217,8 @@
     "combinados": "Combinados",
     "ligado": "Ligado",
     "desligado": "Desligado",
-    "pausa": "Pausa consciente",
-    "dadosDepois": "O uso aparece aqui quando o celular do {{nome}} estiver ligado."
+    "dadosDepois": "O uso aparece aqui quando o celular do {{nome}} estiver ligado.",
+    "grupos": "Grupos de apps"
   },
   "pedidos": {
     "titulo": "Pedidos",
@@ -196,5 +257,35 @@
     "pedidos": "Pedidos",
     "semana": "Semana",
     "conta": "Conta"
+  },
+  "grupos": {
+    "redes": "Redes sociais",
+    "redesEx": "TikTok, Instagram, Kwai",
+    "videos": "Vídeos",
+    "videosEx": "YouTube, Netflix",
+    "jogos": "Jogos",
+    "jogosEx": "Roblox, Free Fire, Minecraft",
+    "estados": {
+      "limite": "Com limite",
+      "bloqueado": "Bloqueado",
+      "liberado": "Liberado"
+    },
+    "resumo": {
+      "limite": "{{tempo}} por dia",
+      "limiteFds": "{{tempo}} por dia, {{fds}} no fim de semana",
+      "depoisDas": "{{resumo}} · bloqueado depois das {{hora}}",
+      "bloqueado": "Bloqueado o dia todo",
+      "liberado": "Liberado, dentro do limite do dia"
+    },
+    "porDiaLb": "Por dia",
+    "fdsLb": "Sábado e domingo",
+    "pausa": "Pausa consciente antes de abrir",
+    "menos": "Menos 15 minutos",
+    "mais": "Mais 15 minutos",
+    "sempre": "Sempre liberados",
+    "sempreItens": "Ligações, mensagens, mapas e apps da escola",
+    "redesIdade": "A maioria das redes pede 13 anos ou mais.",
+    "ajustar": "Ajustar",
+    "fechar": "Fechar"
   }
 }

@@ -4,11 +4,11 @@ App do responsável: monta os combinados do filho, liga o celular dele e respond
 
 Design de referência: `~/OpenBot/Shared/mialera/familia/` (`telas-v1.html` e `onboarding-v2.html`).
 
-## Estado atual (v0.1, protótipo navegável)
+## Estado atual (v0.2, protótipo navegável)
 
 | Parte | Estado |
 |---|---|
-| Onboarding v2 (10 telas, hard paywall) | pronto |
+| Onboarding (15 telas, hard paywall) | pronto |
 | Painel, Pedidos, Semana, Conta, detalhe do filho | pronto, sem dado de uso |
 | Pareamento por código | **simulado** (`MockFamilyService`) |
 | Compra (RevenueCat) | **simulada**, preço `R$ XX,XX` |
@@ -17,6 +17,10 @@ Design de referência: `~/OpenBot/Shared/mialera/familia/` (`telas-v1.html` e `o
 | Idiomas | só pt-BR; en e es antes da loja |
 
 `src/lib/config.ts` tem `MOCK_BACKEND`. Ligado, a aba Conta mostra o "Modo de teste" (simular pedido, recomeçar) e o pareamento tem o botão "Simular o celular do filho".
+
+Ordem do onboarding: boas-vindas › quem (nome, idade, celular) › palpite de uso por dia › projeção até os 18 › combinado, não espionagem › objetivos (emoji, vários) › montando o plano › o que vai ser bloqueado (grupos) › combinados › seu painel › prévia do celular do filho › paywall › conta › primeiros passos › pareamento. A projeção é conta feita com o palpite (`src/lib/projecao.ts`), e a tela diz isso. Objetivos e grupos seguem `Shared/mialera/familia/SPEC-OBJETIVOS-E-BLOQUEIOS.md`: cada objetivo liga um combinado (`sugerirPlano`) ou um grupo de apps (`sugerirGrupos`), e os apps de cada grupo são exemplos até o pareamento.
+
+`src/services/analytics.ts` define os eventos (`onboarding_objetivos`, `onboarding_grupos_alterados`); o envio ao PostHog ainda não está ligado.
 
 ## Arquitetura
 

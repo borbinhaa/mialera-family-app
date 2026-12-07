@@ -2,11 +2,20 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import { sugerirPlano } from '@/lib/plano';
-import type { Combinado, FaixaIdade, Filho, Foco, Pedido, Plataforma } from '@/lib/types';
+import { sugerirGrupos, sugerirPlano } from '@/lib/plano';
+import { faixaDaIdade, IDADE_PADRAO, USO_PADRAO } from '@/lib/projecao';
+import type { Combinado, Filho, Foco, Grupo, Pedido, Plataforma, RegraGrupo } from '@/lib/types';
 import type { Convite } from '@/services/family';
 
-type Rascunho = { nome: string; faixa: FaixaIdade; plataforma: Plataforma; foco: Foco };
+type Rascunho = {
+  nome: string;
+  idade: number;
+  plataforma: Plataforma;
+  /** Objetivos na ordem em que foram tocados. */
+  focos: Foco[];
+  /** Palpite do responsável: minutos por dia no celular hoje. */
+  usoMin: number;
+};
 export type PlanoEscolhido = 'anual' | 'mensal';
 
 type Estado = {
@@ -29,6 +38,9 @@ type Acoes = {
   montarPlano: () => string;
   atualizarCombinado: (filhoId: string, id: Combinado['id'], patch: Partial<Combinado>) => void;
   setPodePedirTempo: (filhoId: string, v: boolean) => void;
+  /** Marca ou desmarca um objetivo (escolha múltipla, mantém a ordem dos toques). */
+  alternarFoco: (f: Foco) => void;
+  atualizarGrupo: (filhoId: string, g: Grupo, patch: Partial<RegraGrupo>) => void;
   escolherPlano: (p: PlanoEscolhido) => void;
   assinar: () => void;
   entrar: (provedor: 'apple' | 'google' | 'email') => void;
@@ -43,7 +55,7 @@ type Acoes = {
 };
 
 const INICIAL: Estado = {
-  rascunho: { nome: '', faixa: '10a12', plataforma: 'ios', foco: 'videosJogos' },
+  rascunho: { nome: '', idade: IDADE_PADRAO, plataforma: 'ios', focos: [], usoMin: USO_PADRAO },
   filhos: [],
   pedidos: [],
   assinante: false,
@@ -65,12 +77,15 @@ export const useFamilyStore = create<Estado & Acoes>()(
       montarPlano: () => {
         const { rascunho, filhos } = get();
         const id = filhos[0]?.id ?? novoId();
+        const faixa = faixaDaIdade(rascunho.idade);
         const filho: Filho = {
           id,
           nome: rascunho.nome.trim(),
-          faixa: rascunho.faixa,
+          idade: rascunho.idade,
+          faixa,
           plataforma: rascunho.plataforma,
-          combinados: sugerirPlano(rascunho.faixa, rascunho.foco),
+          combinados: sugerirPlano(faixa, rascunho.focos),
+          grupos: sugerirGrupos(faixa, rascunho.idade, rascunho.focos),
           podePedirTempo: true,
         };
         set({ filhos: [filho, ...filhos.slice(1)] });
@@ -84,6 +99,16 @@ export const useFamilyStore = create<Estado & Acoes>()(
         })),
       setPodePedirTempo: (filhoId, v) =>
         set((s) => ({ filhos: s.filhos.map((f) => (f.id === filhoId ? { ...f, podePedirTempo: v } : f)) })),
+      alternarFoco: (f) =>
+        set((s) => {
+          const atual = s.rascunho.focos;
+          const focos = atual.includes(f) ? atual.filter((x) => x !== f) : [...atual, f];
+          return { rascunho: { ...s.rascunho, focos } };
+        }),
+      atualizarGrupo: (filhoId, g, patch) =>
+        set((s) => ({
+          filhos: s.filhos.map((f) => (f.id === filhoId ? { ...f, grupos: { ...f.grupos, [g]: { ...f.grupos[g], ...patch } } } : f)),
+        })),
       escolherPlano: (p) => set({ planoEscolhido: p }),
       assinar: () => set({ assinante: true }),
       entrar: (provedor) => set({ conta: { provedor } }),
@@ -109,6 +134,33 @@ export const useFamilyStore = create<Estado & Acoes>()(
       name: 'mialera-familia',
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ recemPareado: _r, ...resto }) => resto,
+      // v1: o rascunho trocou a faixa pela idade exata e ganhou o palpite de uso.
+      // v2: objetivo único virou lista (focos).
+      // v3: objetivos novos; o limite de jogos e vídeos virou regras por grupo (redes, vídeos, jogos).
+      // Protótipo: até a v3, o rascunho volta ao padrão (mantendo nome, idade, celular e
+      // palpite) e cada filho é refeito a partir da idade, mantendo id e pareamento.
+      version: 3,
+      migrate: (salvo, versao) => {
+        const e = salvo as Partial<Estado>;
+        if (versao < 3 && e.rascunho) {
+          const r = e.rascunho as Partial<Rascunho>;
+          e.rascunho = {
+            ...INICIAL.rascunho,
+            nome: r.nome ?? '',
+            idade: r.idade ?? IDADE_PADRAO,
+            plataforma: r.plataforma ?? 'ios',
+            usoMin: r.usoMin ?? USO_PADRAO,
+          };
+        }
+        if (versao < 3 && e.filhos) {
+          e.filhos = e.filhos.map((f) => {
+            const idade = f.idade ?? IDADE_PADRAO;
+            const faixa = faixaDaIdade(idade);
+            return { ...f, idade, faixa, combinados: sugerirPlano(faixa, []), grupos: sugerirGrupos(faixa, idade, []) };
+          });
+        }
+        return e as Estado & Acoes;
+      },
     },
   ),
 );
