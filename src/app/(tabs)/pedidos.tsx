@@ -8,13 +8,13 @@ import { Screen } from '@/components/Screen';
 import { H1, Label, Muted } from '@/components/Text';
 import { PedidoCard } from '@/features/PedidoCard';
 import { h } from '@/lib/format';
+import { responderPedido as responder } from '@/services/sync';
 import { useFamilyStore } from '@/store/useFamilyStore';
 
 export default function Pedidos() {
   const { t } = useTranslation();
   const pedidos = useFamilyStore((s) => s.pedidos);
   const filhos = useFamilyStore((s) => s.filhos);
-  const responder = useFamilyStore((s) => s.responderPedido);
   const nomeDe = (id: string) => filhos.find((f) => f.id === id)?.nome ?? '';
   const abertos = pedidos.filter((p) => p.status === 'aberto');
   const respondidos = pedidos.filter((p) => p.status !== 'aberto');
@@ -35,8 +35,8 @@ export default function Pedidos() {
           minutos={p.minutos}
           app={p.app}
           motivo={p.motivo}
-          onDar={() => responder(p.id, 'dado')}
-          onNegar={() => responder(p.id, 'negado')}
+          onDar={() => void responder(p.id, 'dado')}
+          onNegar={() => void responder(p.id, 'negado')}
         />
       ))}
       {respondidos.length > 0 && (
@@ -47,7 +47,7 @@ export default function Pedidos() {
               <Row
                 key={p.id}
                 first={i === 0}
-                label={`${nomeDe(p.filhoId)} · +${h(p.minutos)} ${p.app}`}
+                label={[`${nomeDe(p.filhoId)} · +${h(p.minutos)}`, p.app].filter(Boolean).join(' ')}
                 right={<Pill tone={p.status === 'dado' ? 'green' : 'sand'} label={t(p.status === 'dado' ? 'pedidos.dado' : 'pedidos.negado')} />}
               />
             ))}

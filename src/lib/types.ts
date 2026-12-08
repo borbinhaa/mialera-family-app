@@ -48,13 +48,24 @@ export type Filho = {
   podePedirTempo: boolean;
   /** Preenchido quando o celular do filho entra na família. */
   pareadoEm?: string;
+  /** Id do filho no mialera-api, depois que ele existe lá (só com o backend real). */
+  serverId?: string;
+  /** Os combinados como foram enviados por último, para saber o que falta mandar. */
+  regrasEnviadas?: string;
+  /** O que o celular do filho contou do dia, pela última sincronização. */
+  hoje?: HojeFilho;
 };
+
+/** Estado do dia que o celular do filho manda (espelha `familyDayStatus` do mialera-app). */
+export type EstadoHoje = 'dormindo' | 'escola' | 'jantar' | 'tempo_acabou' | 'no_combinado';
+export type HojeFilho = { dia: string; estado: EstadoHoje; usadoMin: number };
 
 export type Pedido = {
   id: string;
   filhoId: string;
   minutos: number;
-  app: string;
+  /** O pedido que vem do celular do filho não diz o app; só o protótipo preenche. */
+  app?: string;
   motivo?: string;
   criadoEm: string;
   status: 'aberto' | 'dado' | 'negado';

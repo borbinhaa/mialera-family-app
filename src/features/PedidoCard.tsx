@@ -11,7 +11,7 @@ import { colors, fonts } from '@/theme/tokens';
 type Props = {
   nome: string;
   minutos: number;
-  app: string;
+  app?: string;
   motivo?: string;
   exemplo?: boolean;
   onDar?: () => void;
@@ -27,7 +27,7 @@ export function PedidoCard({ nome, minutos, app, motivo, exemplo, onDar, onNegar
         <Label style={!exemplo && { color: colors.sandInk }}>{t('painel.pedidoNovo')}</Label>
         {exemplo && <ExampleTag />}
       </View>
-      <Text style={styles.text}>{t('painel.pedidoTexto', { nome, tempo, app })}</Text>
+      <Text style={styles.text}>{app ? t('painel.pedidoTexto', { nome, tempo, app }) : t('painel.pedidoTextoSemApp', { nome, tempo })}</Text>
       {motivo ? <Muted style={{ fontSize: 13 }}>“{motivo}”</Muted> : null}
       <View style={styles.actions}>
         <View style={{ flex: 1 }}>

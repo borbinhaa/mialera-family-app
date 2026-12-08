@@ -1,18 +1,17 @@
 import { router } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { GhostButton } from '@/components/Buttons';
+import { GhostButton, PrimaryButton } from '@/components/Buttons';
 import { Card } from '@/components/Card';
 import { ObHeader } from '@/components/ObHeader';
 import { Pill } from '@/components/Pill';
 import { Screen } from '@/components/Screen';
 import { H1, Muted } from '@/components/Text';
 import { VALIDADE_CODIGO_MIN } from '@/lib/codigo';
-import { MOCK_BACKEND } from '@/lib/config';
 import { useFilho } from '@/hooks/useFilho';
-import { getFamilyService } from '@/services/family';
+import { getFamilyService, getMockFamilyService } from '@/services/family';
 import { useFamilyStore } from '@/store/useFamilyStore';
 import { colors, fonts } from '@/theme/tokens';
 
@@ -24,16 +23,30 @@ export default function Parear() {
   const setConvite = useFamilyStore((s) => s.setConvite);
   const marcarPareado = useFamilyStore((s) => s.marcarPareado);
   const filhoId = filho?.id;
+  const mock = getMockFamilyService();
+  const [falhou, setFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
     if (!filhoId) return;
-    const valido = convite && convite.filhoId === filhoId && new Date(convite.expiraEm) > new Date();
-    if (!valido) void getFamilyService().criarConvite(filhoId).then(setConvite);
-  }, [filhoId, convite, setConvite]);
+    // Com o servidor, só vale um convite feito para o filho que existe lá (não um do modo simulado).
+    // Lido na hora, fora das dependências: criar o convite grava o serverId, e isso não deve gerar outro.
+    const noServidor = !!useFamilyStore.getState().filhos.find((f) => f.id === filhoId)?.serverId;
+    const valido = convite && convite.filhoId === filhoId && new Date(convite.expiraEm) > new Date() && (mock || noServidor);
+    if (valido) return;
+    let vivo = true;
+    getFamilyService()
+      .criarConvite(filhoId)
+      .then((c) => vivo && setConvite(c))
+      .catch(() => vivo && setFalhou(true));
+    return () => {
+      vivo = false;
+    };
+  }, [filhoId, mock, convite, setConvite, tentativa]);
 
   useEffect(() => {
     if (!convite || !filhoId) return;
-    return getFamilyService().aoParear(convite.codigo, (quando) => {
+    return getFamilyService().aoParear(convite, (quando) => {
       marcarPareado(filhoId, quando);
       router.replace('/entrou');
     });
@@ -56,7 +69,20 @@ export default function Parear() {
         ))}
       </Card>
       <Card style={styles.codeCard}>
-        {convite ? (
+        {falhou ? (
+          <View style={styles.falha}>
+            <Muted style={styles.centro}>{t('onboarding.parear.falhou')}</Muted>
+            <PrimaryButton
+              small
+              testID="parear-tentar"
+              label={t('onboarding.parear.tentar')}
+              onPress={() => {
+                setFalhou(false);
+                setTentativa((n) => n + 1);
+              }}
+            />
+          </View>
+        ) : convite ? (
           <View style={styles.code} accessible accessibilityLabel={convite.codigo.split('').join(' ')} testID="parear-codigo">
             {convite.codigo.split('').map((c, i) => (
               <View key={i} style={styles.box}>
@@ -77,8 +103,8 @@ export default function Parear() {
           <Muted style={{ fontSize: 13 }}>{t('onboarding.parear.avisoIos', { nome })}</Muted>
         </View>
       )}
-      {MOCK_BACKEND && convite && (
-        <GhostButton outlined testID="parear-simular" label={t('onboarding.parear.simular')} onPress={() => getFamilyService().simularPareamento(convite.codigo)} />
+      {mock && convite && (
+        <GhostButton outlined testID="parear-simular" label={t('onboarding.parear.simular')} onPress={() => mock.simularPareamento(convite.codigo)} />
       )}
     </Screen>
   );
@@ -90,6 +116,8 @@ const styles = StyleSheet.create({
   numTxt: { fontFamily: fonts.inter700, fontSize: 12, color: colors.greenInk },
   stepTxt: { flex: 1, fontFamily: fonts.inter500, fontSize: 14, color: colors.ink },
   codeCard: { alignItems: 'center', gap: 10 },
+  falha: { alignItems: 'center', gap: 10, alignSelf: 'stretch' },
+  centro: { textAlign: 'center' },
   code: { flexDirection: 'row', gap: 7 },
   box: { width: 40, height: 50, borderRadius: 12, borderWidth: 1, borderColor: colors.ink12, backgroundColor: colors.bgApp, alignItems: 'center', justifyContent: 'center' },
   boxTxt: { fontFamily: fonts.nunito800, fontSize: 22, color: colors.ink },

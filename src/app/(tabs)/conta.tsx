@@ -8,6 +8,7 @@ import { Row } from '@/components/Row';
 import { Screen } from '@/components/Screen';
 import { H1, H2, Muted } from '@/components/Text';
 import { MOCK_BACKEND } from '@/lib/config';
+import { apagarFilhosRemotos } from '@/services/sync';
 import { useFamilyStore } from '@/store/useFamilyStore';
 
 export default function Conta() {
@@ -26,12 +27,12 @@ export default function Conta() {
         <Row first label={t('conta.plano')} value={assinante ? t(plano === 'anual' ? 'conta.familia' : 'conta.familiaMensal') : t('conta.semPlano')} />
         <Row label={t('conta.contaLb')} value={conta ? t(`conta.provedor.${conta.provedor}`) : t('conta.semConta')} />
       </Card>
-      {MOCK_BACKEND && (
+      {(MOCK_BACKEND || __DEV__) && (
         <Card variant="sand" style={{ gap: 10 }}>
           <H2>{t('conta.teste')}</H2>
-          <Muted>{t('conta.testeCorpo')}</Muted>
+          <Muted>{t(MOCK_BACKEND ? 'conta.testeCorpo' : 'conta.testeCorpoApi')}</Muted>
           <View style={{ gap: 8 }}>
-            {filho && (
+            {MOCK_BACKEND && filho && (
               <GhostButton
                 outlined
                 testID="teste-pedido"
@@ -44,8 +45,11 @@ export default function Conta() {
               testID="teste-resetar"
               label={t('conta.resetar')}
               onPress={() => {
-                resetar();
-                router.replace('/boas-vindas');
+                // Com o backend real, apaga os filhos lá também: o celular de cada um sai da família.
+                void apagarFilhosRemotos().then(() => {
+                  resetar();
+                  router.replace('/boas-vindas');
+                });
               }}
             />
           </View>

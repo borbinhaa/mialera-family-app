@@ -9,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { useHydrated } from '@/hooks/useHydrated';
+import { iniciarSync } from '@/services/sync';
 import { colors } from '@/theme/tokens';
 
 void SplashScreen.preventAutoHideAsync();
@@ -29,6 +30,9 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
+
+  // Com o backend real: combinados vão para o servidor; pareamento, dia e pedidos voltam.
+  useEffect(() => (hydrated ? iniciarSync() : undefined), [hydrated]);
 
   if (!ready) return null;
   return (

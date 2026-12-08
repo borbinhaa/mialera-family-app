@@ -188,7 +188,9 @@
       "validade": "Vale por {{min}} minutos",
       "esperando": "Esperando o {{nome}}…",
       "avisoIos": "No iPhone, você confirma com a senha do seu Apple ID no celular dele. O {{nome}} precisa estar no seu Compartilhamento Familiar.",
-      "simular": "Simular o celular do filho (teste)"
+      "simular": "Simular o celular do filho (teste)",
+      "falhou": "Não deu para gerar o código agora. Confira a internet e tente de novo.",
+      "tentar": "Tentar de novo"
     },
     "entrou": {
       "titulo": "O {{nome}} entrou na família!",
@@ -204,10 +206,19 @@
     "hoje": "Hoje",
     "faltaLigar": "Falta ligar",
     "noCombinado": "No combinado",
+    "estados": {
+      "no_combinado": "No combinado",
+      "dormindo": "Dormindo",
+      "escola": "Na escola",
+      "jantar": "Jantar",
+      "tempo_acabou": "Tempo acabou"
+    },
+    "usoHoje": "{{usado}} de {{total}} hoje",
     "dormirAs": "Dormir às {{hora}}",
     "ligarCta": "Ligar o celular",
     "pedidoNovo": "Pedido novo",
     "pedidoTexto": "{{nome}} pediu +{{tempo}} no {{app}}",
+    "pedidoTextoSemApp": "{{nome}} pediu +{{tempo}}",
     "agoraNao": "Agora não",
     "dar": "Dar {{tempo}}",
     "anos": "{{faixa}} · {{plataforma}}",
@@ -249,6 +260,7 @@
     "semConta": "Sem conta",
     "teste": "Modo de teste",
     "testeCorpo": "Simula o celular do filho enquanto a API da família não existe.",
+    "testeCorpoApi": "Ambiente de desenvolvimento, ligado ao servidor. Recomeçar apaga os filhos lá também, e o celular de cada um sai da família.",
     "simPedido": "Simular pedido de +15 min",
     "resetar": "Recomeçar do zero"
   },

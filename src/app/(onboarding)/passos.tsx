@@ -25,7 +25,11 @@ export default function Passos() {
   const avisos = useFamilyStore((s) => s.avisos);
   const ativarAvisos = useFamilyStore((s) => s.ativarAvisos);
   const concluir = useFamilyStore((s) => s.concluirOnboarding);
-  useEffect(concluir, [concluir]);
+  // Chamado dentro de um bloco: com o persist, a ação devolve uma Promise, e um
+  // efeito só pode devolver a função de limpeza.
+  useEffect(() => {
+    concluir();
+  }, [concluir]);
   if (!filho) return null;
   const nome = filho.nome;
   const estado = { assinante, pareado: !!filho.pareadoEm, avisos };

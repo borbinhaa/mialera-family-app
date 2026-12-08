@@ -10,6 +10,7 @@ import { H1, Label, Muted } from '@/components/Text';
 import { FilhoCard } from '@/features/FilhoCard';
 import { PedidoCard } from '@/features/PedidoCard';
 import { progresso } from '@/lib/passos';
+import { responderPedido as responder } from '@/services/sync';
 import { useFamilyStore } from '@/store/useFamilyStore';
 import { colors } from '@/theme/tokens';
 
@@ -19,7 +20,6 @@ export default function Painel() {
   const pedidos = useFamilyStore((s) => s.pedidos);
   const assinante = useFamilyStore((s) => s.assinante);
   const avisos = useFamilyStore((s) => s.avisos);
-  const responder = useFamilyStore((s) => s.responderPedido);
   const aberto = pedidos.find((p) => p.status === 'aberto');
   const filhoDoPedido = aberto && filhos.find((f) => f.id === aberto.filhoId);
   const p = progresso({ assinante, pareado: !!filhos[0]?.pareadoEm, avisos });
@@ -44,8 +44,8 @@ export default function Painel() {
           minutos={aberto.minutos}
           app={aberto.app}
           motivo={aberto.motivo}
-          onDar={() => responder(aberto.id, 'dado')}
-          onNegar={() => responder(aberto.id, 'negado')}
+          onDar={() => void responder(aberto.id, 'dado')}
+          onNegar={() => void responder(aberto.id, 'negado')}
         />
       )}
       {p.pct < 100 && (

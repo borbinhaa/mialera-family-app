@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { sugerirGrupos, sugerirPlano } from '@/lib/plano';
 import { faixaDaIdade, IDADE_PADRAO, USO_PADRAO } from '@/lib/projecao';
-import type { Combinado, Filho, Foco, Grupo, Pedido, Plataforma, RegraGrupo } from '@/lib/types';
+import type { Combinado, Filho, Foco, Grupo, HojeFilho, Pedido, Plataforma, RegraGrupo } from '@/lib/types';
 import type { Convite } from '@/services/family';
 
 type Rascunho = {
@@ -50,7 +50,17 @@ type Acoes = {
   limparRecemPareado: () => void;
   concluirOnboarding: () => void;
   adicionarPedido: (p: Omit<Pedido, 'id' | 'criadoEm' | 'status'>) => void;
-  responderPedido: (id: string, status: 'dado' | 'negado') => void;
+  responderPedido: (id: string, status: Pedido['status']) => void;
+  /** O filho passou a existir no servidor com estes combinados. */
+  vincularRemoto: (filhoId: string, serverId: string, regrasEnviadas: string) => void;
+  marcarRegrasEnviadas: (filhoId: string, regras: string) => void;
+  /** O que a sincronização trouxe: pareamento e dia de cada filho, e a lista de pedidos do servidor. */
+  aplicarRemoto: (r: {
+    filhos: Record<string, { pareadoEm?: string; hoje?: HojeFilho }>;
+    /** Ids do servidor que sumiram de lá (apagados em outro aparelho). */
+    removidos: string[];
+    pedidos: Pedido[];
+  }) => void;
   resetar: () => void;
 };
 
@@ -128,6 +138,23 @@ export const useFamilyStore = create<Estado & Acoes>()(
         })),
       responderPedido: (id, status) =>
         set((s) => ({ pedidos: s.pedidos.map((p) => (p.id === id ? { ...p, status } : p)) })),
+      vincularRemoto: (filhoId, serverId, regrasEnviadas) =>
+        set((s) => ({ filhos: s.filhos.map((f) => (f.id === filhoId ? { ...f, serverId, regrasEnviadas } : f)) })),
+      marcarRegrasEnviadas: (filhoId, regras) =>
+        set((s) => ({ filhos: s.filhos.map((f) => (f.id === filhoId ? { ...f, regrasEnviadas: regras } : f)) })),
+      aplicarRemoto: ({ filhos, removidos, pedidos }) =>
+        set((s) => ({
+          filhos: s.filhos.map((f) => {
+            if (!f.serverId) return f;
+            // Sumiu do servidor: volta a ser só local, e o próximo convite recria.
+            if (removidos.includes(f.serverId)) {
+              return { ...f, serverId: undefined, regrasEnviadas: undefined, pareadoEm: undefined, hoje: undefined };
+            }
+            const r = filhos[f.serverId];
+            return r ? { ...f, pareadoEm: r.pareadoEm, hoje: r.hoje } : f;
+          }),
+          pedidos,
+        })),
       resetar: () => set(INICIAL),
     }),
     {
@@ -139,6 +166,7 @@ export const useFamilyStore = create<Estado & Acoes>()(
       // v3: objetivos novos; o limite de jogos e vídeos virou regras por grupo (redes, vídeos, jogos).
       // Protótipo: até a v3, o rascunho volta ao padrão (mantendo nome, idade, celular e
       // palpite) e cada filho é refeito a partir da idade, mantendo id e pareamento.
+      // Os campos do servidor (serverId, regrasEnviadas, hoje) são opcionais: sem migração.
       version: 3,
       migrate: (salvo, versao) => {
         const e = salvo as Partial<Estado>;

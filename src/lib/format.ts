@@ -11,3 +11,8 @@ export function h(min: number): string {
 export function janela(inicio: string, fim: string, conector: string): string {
   return `${inicio} ${conector} ${fim}`;
 }
+
+/** Dia local "AAAA-MM-DD", o mesmo formato que o celular do filho manda. */
+export function chaveDia(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
